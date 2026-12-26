@@ -1,0 +1,81 @@
+import { apiGet, apiPost, apiPatch } from './api';
+
+// ---- auth ----
+export async function login(email, password) {
+  const data = await apiPost('/auth/login', { email, password });
+  return data;
+}
+
+export async function register(payload) {
+  return apiPost('/auth/register', payload);
+}
+
+export async function logout() {
+  return apiPost('/auth/logout', {});
+}
+
+export async function me() {
+  return apiGet('/auth/me');
+}
+
+// ---- properties ----
+export async function listProperties() {
+  return apiGet('/properties');
+}
+
+export async function getProperty(id) {
+  return apiGet(`/properties/${id}`);
+}
+
+export async function getBrokerProperties() {
+  return apiGet('/broker/properties');
+}
+
+export async function getPropertyInvestors(id) {
+  return apiGet(`/properties/${id}/investors`);
+}
+
+export async function updateProperty(id, patch) {
+  return apiPatch(`/properties/${id}`, patch);
+}
+
+// ---- investments / wallet ----
+export async function getWallet() {
+  return apiGet('/wallet');
+}
+
+export async function topup(amount, paymentId) {
+  return apiPost('/wallet/topup', { amount, paymentId });
+}
+
+export async function getTransactions() {
+  return apiGet('/transactions');
+}
+
+export async function getPortfolio() {
+  return apiGet('/portfolio/summary');
+}
+
+export async function getInvestments() {
+  return apiGet('/investments/me');
+}
+
+export async function invest(propertyId, units) {
+  return apiPost('/investments', { propertyId, units });
+}
+
+export async function getInvestStatus(id, status) {
+  return apiPost(`/properties/${id}/status`, { status });
+}
+
+export async function submitProperty(id) {
+  return apiPost(`/properties/${id}/submit`, {});
+}
+
+export async function approveProperty(id) {
+  return apiPost(`/properties/${id}/approve`, {});
+}
+
+export async function rejectProperty(id, reason) {
+  return apiPost(`/properties/${id}/reject`, { reason });
+}
