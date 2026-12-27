@@ -1,5 +1,5 @@
 
-import { Navigate, Route, Routes } from 'react-router';
+import { Route, Routes } from 'react-router';
 import { AppShell, RoleRoute } from './components/RouteGuards';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -8,6 +8,10 @@ import Register from './pages/Register';
 import Marketplace from './pages/Marketplace';
 import PropertyDetail from './pages/PropertyDetail';
 import InvestorDashboard from './pages/InvestorDashboard';
+import BrokerDashboard from './pages/BrokerDashboard';
+import AdminDashboard from './pages/AdminDashboard';
+import NotFound from './pages/NotFound';
+import Forbidden from './pages/Forbidden';
 
 function RoutedPage({ children, footer = false }) {
   return (
@@ -43,7 +47,31 @@ export default function App() {
           </RoleRoute>
         }
       />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route
+        path="/broker/dashboard"
+        element={
+          <RoleRoute roles={['BROKER']}>
+            <RoutedPage footer><BrokerDashboard /></RoutedPage>
+          </RoleRoute>
+        }
+      />
+      <Route
+        path="/admin/dashboard"
+        element={
+          <RoleRoute roles={['ADMIN']}>
+            <RoutedPage footer><AdminDashboard /></RoutedPage>
+          </RoleRoute>
+        }
+      />
+      <Route
+        path="/403"
+        element={<RoutedPage footer><Forbidden /></RoutedPage>}
+      />
+      <Route
+        path="/404"
+        element={<RoutedPage footer><NotFound /></RoutedPage>}
+      />
+      <Route path="*" element={<RoutedPage footer><NotFound /></RoutedPage>} />
     </Routes>
   );
 }
