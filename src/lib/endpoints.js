@@ -19,13 +19,8 @@ export async function me() {
 }
 
 // ---- properties ----
-// Accepts optional query params (search, city, type, minPrice, maxPrice,
-// minFunding, status, sort, page, limit) per the backend marketplace endpoint.
-export async function listProperties(params = {}) {
-  const query = new URLSearchParams(
-    Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== ''),
-  ).toString();
-  return apiGet(`/properties${query ? `?${query}` : ''}`);
+export async function listProperties() {
+  return apiGet('/properties');
 }
 
 export async function getProperty(id) {
@@ -34,23 +29,6 @@ export async function getProperty(id) {
 
 export async function getBrokerProperties() {
   return apiGet('/broker/properties');
-}
-
-export async function getBrokerSummary() {
-  return apiGet('/broker/summary');
-}
-
-// ---- admin ----
-export async function getAdminStats() {
-  return apiGet('/admin/stats');
-}
-
-export async function getAdminUsers() {
-  return apiGet('/admin/users');
-}
-
-export async function updateUser(id, patch) {
-  return apiPatch(`/admin/users/${id}`, patch);
 }
 
 export async function getPropertyInvestors(id) {

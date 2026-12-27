@@ -9,7 +9,7 @@ export default function Navbar() {
     { to: '/', label: 'Home' },
     { to: '/marketplace', label: 'Marketplace' },
     { to: '/investor/dashboard', label: 'Dashboard', show: user?.role === 'INVESTOR' },
-    { to: '/broker/dashboard', label: 'Broker dashboard', show: user?.role === 'BROKER' },
+    { to: '/broker/properties', label: 'Broker properties', show: user?.role === 'BROKER' },
     { to: '/admin/dashboard', label: 'Admin', show: user?.role === 'ADMIN' },
   ];
 
