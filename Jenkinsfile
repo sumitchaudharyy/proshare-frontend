@@ -7,8 +7,8 @@ node {
 
     stage('Environment Check') {
         nodejs(nodeJSInstallationName: 'NodeJS') {
-            sh 'node -version'
-            sh 'npm -version'
+            sh 'node --version'
+            sh 'npm --version'
         }
     }
 
