@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { getWallet, getTransactions, getPortfolio, getInvestments } from '../lib/endpoints';
+import { getWallet, getTransactions, getPortfolio, topup } from '../lib/endpoints';
 import { Card, KineticLoader, StatCard, EmptyState } from '../components/ui';
 import { formatINR } from '../lib/format';
+import { paiseFromRupees, paymentIdForTopup } from '../lib/money';
 import { cn } from '../lib/utils';
 
 export default function InvestorDashboard() {
@@ -13,17 +14,46 @@ export default function InvestorDashboard() {
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
 
-  useEffect(() => {
+  // Top-up form state
+  const [topAmount, setTopAmount] = useState('');
+  const [topPaymentId, setTopPaymentId] = useState('');
+  const [topMsg, setTopMsg] = useState('');
+  const [topErr, setTopErr] = useState('');
+
+  const load = useCallback(async () => {
     setLoading(true);
-    Promise.all([getWallet(), getPortfolio(), getTransactions(), getInvestments()])
-      .then(([w, pf, tx, inv]) => {
-        setWallet(w);
-        setPortfolio(pf);
-        setTxs(Array.isArray(tx) ? tx : []);
-        setLoading(false);
-      })
-      .catch((e) => { setErr(e.message); setLoading(false); });
+    try {
+      const [w, pf, tx] = await Promise.all([getWallet(), getPortfolio(), getTransactions()]);
+      setWallet(w);
+      setPortfolio(pf);
+      setTxs(Array.isArray(tx) ? tx : []);
+    } catch (e) {
+      setErr(e.message);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const handleTopUp = async (e) => {
+    e.preventDefault();
+    setTopMsg('');
+    setTopErr('');
+    try {
+      const paise = paiseFromRupees(topAmount);
+      const paymentId = paymentIdForTopup(topPaymentId);
+      await topup(paise, paymentId);
+      setTopAmount('');
+      setTopPaymentId('');
+      setTopMsg('Top-up credited.');
+      await load();
+    } catch (err) {
+      setTopErr(err.message || 'Top-up failed');
+    }
+  };
 
   if (loading) return <KineticLoader label="Loading dashboard…" />;
   if (err) return <p className="text-danger">{err}</p>;
@@ -92,9 +122,29 @@ export default function InvestorDashboard() {
           <div>
             <h3 className="mb-3 text-lg font-semibold text-navy">Top up wallet (mock)</h3>
             <p className="text-xs text-text-secondary mb-3">No real money — simulated top-up only.</p>
-            <input type="number" placeholder="Amount (₹)" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm mb-3" />
-            <input placeholder="Mock payment ID" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm mb-3" />
-            <button className="w-full px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Add money</button>
+            <form onSubmit={handleTopUp} className="space-y-3">
+              <input
+                type="number"
+                min="1"
+                step="any"
+                placeholder="Amount (₹)"
+                value={topAmount}
+                onChange={(e) => setTopAmount(e.target.value)}
+                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+              />
+              <input
+                type="text"
+                placeholder="Mock payment ID (optional)"
+                value={topPaymentId}
+                onChange={(e) => setTopPaymentId(e.target.value)}
+                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+              />
+              {topMsg && <p className="text-sm text-emerald-700">{topMsg}</p>}
+              {topErr && <p className="text-sm text-danger">{topErr}</p>}
+              <button type="submit" className="w-full px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">
+                Add money
+              </button>
+            </form>
           </div>
         </Card>
       </div>

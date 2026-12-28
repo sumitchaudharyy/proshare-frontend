@@ -31,8 +31,18 @@ export default function PropertyDetail() {
 
   const doInvest = async () => {
     setMsg('');
+    const units = parseInt(investUnits, 10);
+    if (!Number.isInteger(units) || units <= 0) {
+      setMsg('Enter a positive whole number of units.');
+      return;
+    }
+    if (units > maxUnits) {
+      setMsg(`Only ${maxUnits} unit(s) can be bought right now.`);
+      return;
+    }
     try {
-      await invest(p.id, parseInt(investUnits, 10));
+      // Idempotency key: a replay of the same request returns the stored response.
+      await invest(p.id, units, crypto.randomUUID());
       setMsg('Units added! Refresh to see the updated balance.');
     } catch (e) {
       setMsg(e.message || 'Investment failed');

@@ -36,6 +36,11 @@ export async function getBrokerProperties() {
   return apiGet('/broker/properties');
 }
 
+// Broker creates a draft property. All money is integer paise.
+export async function createProperty(payload) {
+  return apiPost('/properties', payload);
+}
+
 export async function getBrokerSummary() {
   return apiGet('/broker/summary');
 }
@@ -82,8 +87,10 @@ export async function getInvestments() {
   return apiGet('/investments/me');
 }
 
-export async function invest(propertyId, units) {
-  return apiPost('/investments', { propertyId, units });
+// Buy units. Sends an Idempotency-Key so a replayed request cannot double-purchase.
+export async function invest(propertyId, units, idempotencyKey) {
+  const headers = idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined;
+  return apiPost('/investments', { propertyId, units }, headers);
 }
 
 export async function getInvestStatus(id, status) {
