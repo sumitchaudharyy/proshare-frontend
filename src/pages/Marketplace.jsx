@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { listProperties } from '../lib/endpoints';
-import { Badge, GlowCard, KineticLoader, EmptyState, ProgressBar } from '../components/ui';
+import { Badge, KineticLoader, EmptyState, ProgressBar } from '../components/ui';
+import GlowBorderCard from '../components/vengeance/GlowBorderCard';
 import { formatINR, formatPct } from '../lib/format';
 
 const statusTone = {
@@ -83,7 +84,10 @@ export default function Marketplace() {
           const soldPct = p.totalUnits ? (p.unitsSold / p.totalUnits) * 100 : 0;
           return (
             <Link key={p.id} to={`/properties/${p.id}`} className="block">
-              <GlowCard className="h-full flex flex-col">
+              <GlowBorderCard
+                className="h-full"
+                contentClassName="flex flex-col items-stretch justify-start text-left p-5"
+              >
                 <div className="flex items-start justify-between mb-3">
                   <Badge tone={statusTone[p.status] || 'gray'}>{p.status}</Badge>
                   <span className="text-xs text-text-secondary">{p.city}</span>
@@ -106,7 +110,7 @@ export default function Marketplace() {
                     {p.unitsSold}/{p.totalUnits} units sold ({formatPct(p.unitsSold || 0, p.totalUnits || 1)})
                   </p>
                 </div>
-              </GlowCard>
+              </GlowBorderCard>
             </Link>
           );
         })}

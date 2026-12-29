@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../lib/utils';
+import { SpotlightNavbar } from './vengeance/SpotlightNavbar';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -22,18 +23,10 @@ export default function Navbar() {
             <span className="font-bold text-navy tracking-tight">PropShare</span>
           </div>
 
-          <div className="hidden md:flex items-center gap-1 text-sm">
-            {links
-              .filter((l) => l.show !== false)
-              .map((l) => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  className="px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-navy"
-                >
-                  {l.label}
-                </Link>
-              ))}
+          <div className="hidden md:block">
+            <SpotlightNavbar
+              items={links.filter((l) => l.show !== false).map((l) => ({ label: l.label, to: l.to }))}
+            />
           </div>
 
           <div className="flex items-center gap-2">

@@ -1,5 +1,8 @@
 import { Link } from 'react-router';
 import { ArrowRight, Globe, Building2, TrendingUp } from 'lucide-react';
+import { AuroraHero } from '../components/vengeance/AuroraHero';
+import { TextAnimation } from '../components/vengeance/TextAnimation';
+import { FaqAccordion } from '../components/vengeance/FaqAccordion';
 
 export default function Home() {
   const stats = [
@@ -16,6 +19,7 @@ export default function Home() {
 
   return (
     <div className="space-y-16">
+      <AuroraHero title="Own a piece of real estate — fractionally." />
       <section className="pt-10 sm:pt-16">
         <div className="max-w-2xl">
           <h1 className="text-4xl sm:text-5xl font-bold text-navy tracking-tight leading-tight mb-6">
@@ -38,7 +42,9 @@ export default function Home() {
 
       <section className="py-12 bg-surface border-y border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-bold text-navy mb-10">How it works</h2>
+          <h2 className="text-xl font-bold text-navy mb-10">
+            <TextAnimation>How it works</TextAnimation>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
             {features.map((f, i) => (
               <div key={i} className="rounded-xl p-6 border border-gray-100">
@@ -66,6 +72,10 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section>
+        <FaqAccordion title="Frequently asked questions" />
       </section>
     </div>
   );

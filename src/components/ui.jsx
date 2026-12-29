@@ -2,6 +2,7 @@ import { forwardRef } from 'react';
 import { motion } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { StatsCounter } from './vengeance/StatsCounter';
 
 export const Button = forwardRef(function Button(
   { className, variant = 'primary', size = 'md', loading = false, children, disabled, ...props },
@@ -157,7 +158,11 @@ export function StatCard({ label, value, hint, format, icon: Icon }) {
       <div>
         <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">{label}</p>
         <p className="mt-1 text-xl font-semibold text-navy">
-          <AnimatedNumber value={value} format={format} />
+          {typeof value === 'number' ? (
+            <StatsCounter value={value} format={format} />
+          ) : (
+            <AnimatedNumber value={value} format={format} />
+          )}
         </p>
         {hint && <p className="mt-0.5 text-xs text-text-secondary">{hint}</p>}
       </div>

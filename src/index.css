@@ -17,3 +17,36 @@
 body {
   @apply bg-background text-text;
 }
+
+/* ---- glow-border-card (Vengeance UI) ---- */
+@property --glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.glow-conic {
+  border-style: solid;
+  --glow-gradient: conic-gradient(
+    from var(--glow-angle),
+    var(--glow-color-1), var(--glow-color-2), var(--glow-color-3),
+    var(--glow-color-4), var(--glow-color-5), var(--glow-color-6),
+    var(--glow-color-7), var(--glow-color-8), var(--glow-color-9),
+    var(--glow-color-10), var(--glow-color-1)
+  );
+}
+
+.glow-conic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glow-gradient);
+  animation: glow-spin var(--glow-animation-duration, 4s) linear infinite;
+}
+
+@keyframes glow-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
