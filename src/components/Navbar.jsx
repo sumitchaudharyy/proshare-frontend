@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../lib/utils';
 import { SpotlightNavbar } from './vengeance/SpotlightNavbar';
+import { SearchModal } from './vengeance/SearchModal';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -30,6 +31,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
+            <SearchModal />
             {user ? (
               <div className="flex items-center gap-3">
                 <span className="text-sm text-text">{user.name}</span>
