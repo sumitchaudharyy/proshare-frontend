@@ -50,3 +50,12 @@ body {
     --glow-angle: 360deg;
   }
 }
+
+/* kinetic-text-loader letter bounce */
+@keyframes ktl-bounce {
+  0%, 45%, 70%, 100% { transform: scaleY(1.11); }
+  49% { transform: scaleY(0.31); }
+  53% { transform: scaleY(0.63); }
+  60% { transform: scaleY(1.275); }
+  68% { transform: scaleY(1.04); }
+}

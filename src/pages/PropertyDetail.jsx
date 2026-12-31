@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import { getProperty, invest } from '../lib/endpoints';
 import { Badge, Button, Card, Input, KineticLoader, ProgressBar } from '../components/ui';
+import { AnimatedNumber } from '../components/vengeance/AnimatedNumber';
+import { AnimatedTooltip } from '../components/vengeance/AnimatedTooltip';
 import { formatINR, formatPct } from '../lib/format';
 
 const statusTone = { LIVE: 'emerald', FUNDED: 'gold', HOLDING: 'navy', PENDING_APPROVAL: 'gray' };
@@ -73,7 +75,9 @@ export default function PropertyDetail() {
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between">
               <dt className="text-text-secondary">Valuation</dt>
-              <dd className="font-semibold text-navy">{formatINR(p.valuation || 0)}</dd>
+              <dd className="font-semibold text-navy">
+                <AnimatedNumber value={p.valuation || 0} format={(v) => formatINR(v)} />
+              </dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-text-secondary">Total units</dt>
@@ -81,12 +85,14 @@ export default function PropertyDetail() {
             </div>
             <div className="flex justify-between">
               <dt className="text-text-secondary">Unit price</dt>
-              <dd className="font-semibold text-navy">{formatINR(p.unitPrice || 0)}</dd>
+              <dd className="font-semibold text-navy">
+                <AnimatedNumber value={p.unitPrice || 0} format={(v) => formatINR(v)} />
+              </dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-text-secondary">Sold</dt>
               <dd className="font-semibold text-navy">
-                {p.unitsSold || 0}/{p.totalUnits}
+                <AnimatedNumber value={p.unitsSold || 0} />/{p.totalUnits}
               </dd>
             </div>
           </dl>
@@ -105,7 +111,9 @@ export default function PropertyDetail() {
                 value={investUnits}
                 onChange={(e) => setInvestUnits(e.target.value)}
               />
-              <Button onClick={doInvest} variant="primary" className="w-full">Invest now</Button>
+              <AnimatedTooltip content="Buy fractional units of this property">
+                <Button onClick={doInvest} variant="primary" className="w-full">Invest now</Button>
+              </AnimatedTooltip>
               {msg && <p className="text-sm text-emerald-700">{msg}</p>}
             </div>
           )}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getWallet, getTransactions, getPortfolio, topup } from '../lib/endpoints';
 import { Card, KineticLoader, StatCard, EmptyState } from '../components/ui';
+import { GlassDock } from '../components/vengeance/GlassDock';
 import { formatINR } from '../lib/format';
 import { paiseFromRupees, paymentIdForTopup } from '../lib/money';
 import { cn } from '../lib/utils';
@@ -148,6 +149,13 @@ export default function InvestorDashboard() {
           </div>
         </Card>
       </div>
+
+      <GlassDock
+        items={[
+          { title: 'Marketplace', icon: '🏠', href: '/marketplace' },
+          { title: 'Home', icon: '🏡', href: '/' },
+        ]}
+      />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { StatsCounter } from './vengeance/StatsCounter';
+import { KineticTextLoader } from './vengeance/KineticTextLoader';
 
 export const Button = forwardRef(function Button(
   { className, variant = 'primary', size = 'md', loading = false, children, disabled, ...props },
@@ -170,16 +171,9 @@ export function StatCard({ label, value, hint, format, icon: Icon }) {
   );
 }
 
-// kinetic-text-loader: simple pulsing loading state
+// kinetic-text-loader: per-letter animated loading state
 export function KineticLoader({ label = 'Loading…' }) {
-  return (
-    <div className="flex items-center justify-center gap-2 py-12 text-text-secondary">
-      <Spinner />
-      <motion.span animate={{ opacity: [0.4, 1, 0.4] }} transition={{ repeat: Infinity, duration: 1.4 }}>
-        {label}
-      </motion.span>
-    </div>
-  );
+  return <KineticTextLoader text={label} className="py-12" />;
 }
 
 export function EmptyState({ title, children }) {
