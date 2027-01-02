@@ -19,12 +19,15 @@ export function RoleRoute({ roles, children }) {
   return <>{children}</>;
 }
 
-// AppShell: navbar wrapper used by every routed page.
-export function AppShell({ children }) {
+// AppShell: navbar wrapper used by every routed page. `fluid` lets the
+// landing page render full-bleed sections under the overlay navbar.
+export function AppShell({ children, fluid = false }) {
   return (
     <div className="flex flex-col min-h-screen bg-background text-text">
       <Navbar />
-      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-6">{children}</main>
+      <main className={fluid ? 'flex-1' : 'flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-6'}>
+        {children}
+      </main>
     </div>
   );
 }

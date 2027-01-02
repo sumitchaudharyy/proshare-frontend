@@ -13,9 +13,9 @@ import AdminDashboard from './pages/AdminDashboard';
 import NotFound from './pages/NotFound';
 import Forbidden from './pages/Forbidden';
 
-function RoutedPage({ children, footer = false }) {
+function RoutedPage({ children, footer = false, fluid = false }) {
   return (
-    <AppShell>
+    <AppShell fluid={fluid}>
       {children}
       {footer && <Footer />}
     </AppShell>
@@ -27,7 +27,7 @@ export default function App() {
     <Routes>
       <Route
         path="/"
-        element={<RoutedPage footer><Home /></RoutedPage>}
+        element={<RoutedPage footer fluid><Home /></RoutedPage>}
       />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />

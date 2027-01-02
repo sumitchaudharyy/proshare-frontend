@@ -10,7 +10,7 @@ function readProperties(data) {
   return [];
 }
 
-export function SearchModal() {
+export function SearchModal({ className }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [props, setProps] = useState(null);
@@ -46,7 +46,7 @@ export function SearchModal() {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)}>
+      <button type="button" onClick={() => setOpen(true)} className={className}>
         Search properties
       </button>
     );
